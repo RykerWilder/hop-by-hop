@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+@source not '../preview.html';
+
+/*
+  Colours: the paper of a network diagram (bluish ground, dot grid)
+  and one colour for each kind of envelope, like cables in a rack.
+*/
+:root {
+  color-scheme: light;
+  --ground: #edf1f7;
+  --panel: #ffffff;
+  --ink: #132238;
+  --muted: #52637c;
+  --line: #d3dce9;
+  --line-strong: #b4c2d6;
+  --accent: #1b57c9;
+  --accent-soft: #dfe9fb;
+  --req: #1b57c9;
+  --res: #0a7355;
+  --bcast: #a84c06;
+  --data: #6b3bc2;
+  --block: #bb2134;
+  --on-kind: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ground: #0d1626;
+    --panel: #15223a;
+    --ink: #e8eef8;
+    --muted: #9fb0ca;
+    --line: #263754;
+    --line-strong: #3b5178;
+    --accent: #82aeff;
+    --accent-soft: #1e335a;
+    --req: #82aeff;
+    --res: #52d3ac;
+    --bcast: #f6ae55;
+    --data: #c0a0ff;
+    --block: #ff8d99;
+    --on-kind: #0b1424;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #0d1626;
+  --panel: #15223a;
+  --ink: #e8eef8;
+  --muted: #9fb0ca;
+  --line: #263754;
+  --line-strong: #3b5178;
+  --accent: #82aeff;
+  --accent-soft: #1e335a;
+  --req: #82aeff;
+  --res: #52d3ac;
+  --bcast: #f6ae55;
+  --data: #c0a0ff;
+  --block: #ff8d99;
+  --on-kind: #0b1424;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-req: var(--req);
+  --color-res: var(--res);
+  --color-bcast: var(--bcast);
+  --color-data: var(--data);
+  --color-block: var(--block);
+  --color-on-kind: var(--on-kind);
+
+  --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+  }
+
+  button:not(:disabled),
+  select,
+  input[type='checkbox'] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.stage-grid {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.envelope-flap {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.pop {
+  animation: pop 0.25s ease-out;
+}
+
+@keyframes pop {
+  from {
+    scale: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop {
+    animation: none;
+  }
+}
