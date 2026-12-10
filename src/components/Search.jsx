@@ -5,7 +5,7 @@ import { search, suggestions } from '../search.js'
 function Marked({ parts }) {
   return parts.map((p, i) =>
     p.hit ? (
-      <mark key={i} className="bg-transparent font-bold text-ink underline decoration-accent decoration-2 underline-offset-2">
+      <mark key={i} className="bg-transparent font-bold text-inherit underline decoration-2 underline-offset-2">
         {p.t}
       </mark>
     ) : (
@@ -70,7 +70,7 @@ export default function Search({ variant = 'side', onFocus, className = '' }) {
   }
 
   const panel =
-    variant === 'bar' ? 'absolute inset-x-2 top-full z-40 mt-1' : 'absolute top-full left-0 z-40 mt-2 w-[min(30rem,calc(100vw-2rem))]'
+    variant === 'bar' ? 'absolute inset-x-1.5 top-full z-40 mt-1' : 'absolute top-full left-0 z-40 mt-1.5 w-[min(30rem,calc(100vw-2rem))]'
 
   return (
     <div
@@ -80,7 +80,7 @@ export default function Search({ variant = 'side', onFocus, className = '' }) {
       }}
     >
       <div className="relative">
-        <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted" />
+        <Icon name="search" className="pointer-events-none absolute top-1/2 left-2.5 size-[18px] -translate-y-1/2 text-muted" />
         <input
           ref={input}
           data-search-input
@@ -102,7 +102,7 @@ export default function Search({ variant = 'side', onFocus, className = '' }) {
             onFocus?.()
           }}
           onKeyDown={onKeyDown}
-          className="h-11 w-full rounded-lg border border-line-strong bg-panel pr-10 pl-10 text-base placeholder:text-muted lg:h-10"
+          className="field h-11 w-full pr-10 pl-9 font-ui text-base lg:h-9 lg:text-[14px]"
         />
         {query ? (
           <button
@@ -113,12 +113,12 @@ export default function Search({ variant = 'side', onFocus, className = '' }) {
               setQuery('')
               input.current?.focus()
             }}
-            className="absolute top-1/2 right-1 grid size-9 -translate-y-1/2 place-items-center rounded-md text-muted hover:text-ink"
+            className="btn98 absolute top-1/2 right-1 size-8 min-h-0 -translate-y-1/2 p-0 lg:size-7"
           >
             <Icon name="cross" className="size-4" />
           </button>
         ) : (
-          <kbd className="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded border border-line-strong px-1.5 font-mono text-xs text-muted lg:block" aria-hidden="true">
+          <kbd className="bevel-out pointer-events-none absolute top-1/2 right-1.5 hidden -translate-y-1/2 bg-face px-1.5 font-term text-[15px] leading-[18px] text-ink lg:block" aria-hidden="true">
             /
           </kbd>
         )}
@@ -129,10 +129,10 @@ export default function Search({ variant = 'side', onFocus, className = '' }) {
       </div>
 
       {(showResults || showIdeas) && (
-        <div className={`${panel} overflow-hidden rounded-xl border border-line-strong bg-panel shadow-xl`} id={listId}>
+        <div className={`${panel} window`} id={listId}>
           {showIdeas && (
-            <div className="p-3">
-              <p className="text-sm text-muted">Search every lesson, for example:</p>
+            <div className="p-2.5">
+              <p className="font-ui text-sm">Search every lesson, for example:</p>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {suggestions.map((s) => (
                   <li key={s}>
@@ -143,7 +143,7 @@ export default function Search({ variant = 'side', onFocus, className = '' }) {
                         change(s)
                         input.current?.focus()
                       }}
-                      className="rounded-full border border-line-strong px-3 py-1 text-sm font-bold hover:border-accent hover:text-accent"
+                      className="btn98 min-h-8 px-2.5 font-term text-[17px]"
                     >
                       {s}
                     </button>
@@ -155,7 +155,7 @@ export default function Search({ variant = 'side', onFocus, className = '' }) {
 
           {showResults && results.length > 0 && (
             <>
-              <ul role="listbox" aria-label="Search results" className="max-h-[min(26rem,65dvh)] divide-y divide-line overflow-y-auto">
+              <ul role="listbox" aria-label="Search results" className="field max-h-[min(26rem,60dvh)] overflow-y-auto p-0.5">
                 {results.map((r, i) => (
                   <li
                     key={r.lesson.id}
@@ -165,30 +165,33 @@ export default function Search({ variant = 'side', onFocus, className = '' }) {
                     onMouseDown={(e) => e.preventDefault()}
                     onMouseMove={() => i !== active && setActive(i)}
                     onClick={() => go(r)}
-                    className={`flex cursor-pointer gap-3 px-3 py-2.5 ${i === active ? 'bg-accent-soft' : ''}`}
+                    className={`flex cursor-pointer gap-2.5 border-b border-dotted border-line px-2.5 py-2 last:border-0 ${i === active ? 'bg-select text-select-ink' : ''}`}
                   >
-                    <Icon name={r.lesson.icon} className="mt-0.5 size-5 shrink-0 text-muted" />
+                    <Icon name={r.lesson.icon} className="mt-0.5 size-5 shrink-0" />
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-baseline gap-x-2">
-                        <span className="font-display font-bold">
+                        <span className="font-ui text-[14px] font-bold">
                           <Marked parts={r.title} />
                         </span>
-                        <span className="text-xs text-muted">{r.lesson.group ?? r.lesson.category}</span>
+                        <span className={`font-ui text-xs ${i === active ? '' : 'text-muted'}`}>{r.lesson.group ?? r.lesson.category}</span>
                       </div>
-                      {r.where && <div className="text-xs font-bold text-accent">{r.where}</div>}
-                      <p className="text-sm text-muted">
+                      {r.where && <div className="font-term text-[16px] leading-tight">» {r.where}</div>}
+                      <p className={`text-[13px] leading-snug ${i === active ? '' : 'text-muted'}`}>
                         <Marked parts={r.parts} />
                       </p>
                     </div>
                   </li>
                 ))}
               </ul>
-              <p className="hidden border-t border-line px-3 py-1.5 text-xs text-muted lg:block">Up and down to move, Enter to open, Esc to close</p>
+              <div className="statusbar hidden lg:flex">
+                <p className="flex-1">Up and down to move, Enter to open, Esc to close</p>
+              </div>
             </>
           )}
 
           {showResults && results.length === 0 && (
-            <p className="p-3 text-sm">
+            <p className="flex gap-2 p-3 font-ui text-sm">
+              <Icon name="info" className="size-5 shrink-0 text-req" />
               {text.length < 2 ? 'Keep typing: two letters at least.' : `Nothing found for “${text}”. Try a shorter word, or browse the topics.`}
             </p>
           )}

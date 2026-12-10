@@ -2,6 +2,9 @@
 
 How networks talk. A React and Tailwind CSS app that explains networking topics, one hop at a time, with step-by-step animations.
 
+It looks like a late-90s desktop: grey windows with raised edges and gradient title bars, a taskbar along the bottom,
+and a green phosphor screen where the envelopes travel.
+
 - **Protocols**
   - Foundations: TCP vs UDP, DNS, DHCP, ARP, ICMP
   - Web and email: HTTP vs HTTPS, TLS and certificates, SMTP, IMAP vs POP3
@@ -24,6 +27,13 @@ How networks talk. A React and Tailwind CSS app that explains networking topics,
 - **Menu**: groups open and close; the one you are reading is always open.
 - **Start here**: a 13-step beginner path on the home page, repeated in the header of each lesson it contains.
 
+## The taskbar
+
+- **Hop!** (bottom left) goes back to the home page. The **×** of the main window closes a topic and does the same.
+- **Animations**: switches the movement off and on (it starts off if your system asks for reduced motion).
+  With it off, the ticker on the home page stands still too.
+- **Sun / moon**: light "Classic" colours or dark "Midnight" colours. They follow your system until you press it.
+
 ## Run it
 
 You need Node 20.19 or later (or 22.12 or later).
@@ -34,8 +44,8 @@ npm run dev      # development, usually at http://localhost:5173
 npm run build    # production build in dist/
 ```
 
-`preview.html` is the same app already compiled: double-click to open it, nothing to install.
-It does not update when you edit the sources.
+`preview.html` is the same app already compiled, fonts included: double-click to open it, nothing to install,
+no Internet needed. It does not update when you edit the sources.
 
 ## Structure
 
@@ -43,10 +53,20 @@ It does not update when you edit the sources.
 src/
   lessons/      one file per topic, content only; index.js defines categories, groups and the beginner path
   search.js     the search index and the matching rules
-  components/   animated scene, controls, envelope, tables, pages, menu, search box
+  components/   animated scene, controls, envelope, tables, pages, menu, search box, Window (title bar and frame)
   hooks/        the animation "stopwatch"
-  index.css     colours (light and dark) and fonts
+  index.css     colours (Classic and Midnight), raised and sunken edges, windows, buttons, the CRT screen
 ```
+
+### The look
+
+- Colours live in `src/index.css` as variables. `--bevel-hi`, `--bevel-lite`, `--bevel-shade` and `--bevel-dark`
+  draw every raised or sunken edge, `--title-a` and `--title-b` the title bars.
+- Ready-made classes: `window`, `btn98` (add `btn98-default` for the main button), `field` (sunken white box),
+  `check98`, `select98` (wraps a `<select>`), `groupbox` with `groupbox-title`, `tab98`, `lcd`, `crt`.
+- The animation screen (`crt`) sets its own colours, so it is a green phosphor monitor in both schemes.
+- Fonts are installed with npm (`@fontsource`), so nothing is loaded from the Internet:
+  Tiny5 (pixel titles), VT323 (terminal), Courier Prime (data). Body text uses Verdana or Tahoma, the screen fonts of the time.
 
 ## Add a topic
 

@@ -5,8 +5,8 @@ import DataTable from './DataTable.jsx'
 import Icon from './Icon.jsx'
 import { stepDuration, useTimeline } from '../hooks/useTimeline.js'
 
-const button =
-  'inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-line-strong bg-panel px-3 text-sm font-bold hover:border-accent hover:text-accent disabled:cursor-default disabled:opacity-40 disabled:hover:border-line-strong disabled:hover:text-ink'
+const button = 'btn98 h-10 px-3'
+const pad = (n) => String(n).padStart(2, '0')
 
 // Plays a "scene": a sequence of steps with animated envelopes.
 export default function Player({ scene, animate, speed, onSpeed, initialStep = 0 }) {
@@ -96,11 +96,7 @@ export default function Player({ scene, animate, speed, onSpeed, initialStep = 0
           Next
           <Icon name="next" className="size-4" />
         </button>
-        <button
-          type="button"
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-bold text-on-kind hover:brightness-110"
-          onClick={togglePlay}
-        >
+        <button type="button" className="btn98 btn98-default h-10 px-4" onClick={togglePlay}>
           <Icon name={playing ? 'pause' : 'play'} className="size-4" />
           {playing ? 'Pause' : 'Play all'}
         </button>
@@ -114,22 +110,19 @@ export default function Player({ scene, animate, speed, onSpeed, initialStep = 0
         >
           <Icon name="replay" className="size-4" />
         </button>
-        <label className="ml-auto flex items-center gap-2 text-sm text-muted" htmlFor="speed">
+        <label className="ml-auto flex items-center gap-2 font-ui text-sm" htmlFor="speed">
           Speed
-          <select
-            id="speed"
-            value={speed}
-            onChange={(e) => onSpeed(Number(e.target.value))}
-            className="h-10 rounded-lg border border-line-strong bg-panel px-2 text-ink"
-          >
-            <option value={0.5}>Slow</option>
-            <option value={1}>Normal</option>
-            <option value={1.8}>Fast</option>
-          </select>
+          <span className="select98 h-10 w-28">
+            <select id="speed" value={speed} onChange={(e) => onSpeed(Number(e.target.value))}>
+              <option value={0.5}>Slow</option>
+              <option value={1}>Normal</option>
+              <option value={1.8}>Fast</option>
+            </select>
+          </span>
         </label>
       </div>
 
-      <div className="flex gap-1" role="group" aria-label="Steps">
+      <div className="field flex h-8 gap-[2px] p-[3px]" role="group" aria-label="Steps">
         {steps.map((s, i) => (
           <button
             key={s.title}
@@ -137,9 +130,9 @@ export default function Player({ scene, animate, speed, onSpeed, initialStep = 0
             onClick={() => manual(i)}
             aria-label={`Step ${i + 1}: ${s.title}`}
             aria-current={i === index ? 'step' : undefined}
-            className="group flex-1 py-1.5"
+            className="group min-w-0 flex-1 focus-visible:outline-offset-0"
           >
-            <span className={`block h-1.5 rounded-full ${i <= index ? 'bg-accent' : 'bg-line-strong group-hover:bg-muted'}`} />
+            <span className={`chunk ${i <= index ? '' : 'opacity-0 group-hover:opacity-30'}`} />
           </button>
         ))}
       </div>
@@ -147,11 +140,14 @@ export default function Player({ scene, animate, speed, onSpeed, initialStep = 0
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <div className="space-y-4">
           <div aria-live="polite" className="min-h-36">
-            <p className="text-sm text-muted">
+            <p className="lcd inline-block px-2 text-[19px] leading-[24px]" aria-hidden="true">
+              STEP {pad(index + 1)}/{pad(steps.length)}
+            </p>
+            <p className="sr-only">
               Step {index + 1} of {steps.length}
             </p>
-            <h2 className="font-display text-xl font-bold text-balance">{step.title}</h2>
-            <p className="mt-1.5">{step.text}</p>
+            <h2 className="mt-2 font-ui text-[1.25rem] leading-snug font-bold text-balance">{step.title}</h2>
+            <p className="mt-2">{step.text}</p>
           </div>
           {table && <DataTable title={table.title} columns={table.columns} rows={rows} empty={table.empty} highlight={highlight} />}
         </div>

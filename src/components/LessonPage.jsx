@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Player from './Player.jsx'
 import FirewallPlayground from './FirewallPlayground.jsx'
 import Icon from './Icon.jsx'
+import Window from './Window.jsx'
 import { startPath } from '../lessons/index.js'
 
 // part: the scene to open, or a section to scroll to. step: the step to start from (1 = first).
@@ -17,37 +18,47 @@ export default function LessonPage({ lesson, part, step, previous, next, animate
   const afterThis = startPath[lesson.path] // the path is numbered from 1, so this is the next one
 
   return (
-    <article className="space-y-6">
+    <article className="space-y-7">
       <header>
-        <h1 className="font-display text-3xl font-extrabold text-balance sm:text-4xl">{lesson.name}</h1>
-        <p className="mt-1 text-sm text-muted">
-          {lesson.full}. Category: {lesson.category.toLowerCase()}
-          {lesson.group ? `, ${lesson.group.toLowerCase()}` : ''}.
-        </p>
-        <p className="mt-3 max-w-[65ch] text-lg">{lesson.analogy}</p>
+        <div className="flex items-center gap-3.5">
+          <span className="bevel-out grid size-14 shrink-0 place-items-center bg-face sm:size-16" aria-hidden="true">
+            <Icon name={lesson.icon} className="size-8 sm:size-9" />
+          </span>
+          <div className="min-w-0">
+            <h1 className="font-display text-[2rem] leading-none text-balance sm:text-[2.5rem]">{lesson.name}</h1>
+            <p className="mt-1.5 font-ui text-[13px] text-muted">
+              {lesson.full}. Category: {lesson.category.toLowerCase()}
+              {lesson.group ? `, ${lesson.group.toLowerCase()}` : ''}.
+            </p>
+          </div>
+        </div>
+        <p className="mt-4 max-w-[65ch] text-[17px]">{lesson.analogy}</p>
         {lesson.path && (
-          <p className="mt-3 text-sm text-muted">
-            <strong className="text-ink">
-              Beginner path: step {lesson.path} of {startPath.length}.
-            </strong>{' '}
-            {afterThis ? (
-              <>
-                Next on the path:{' '}
-                <a href={`#${afterThis.id}`} className="font-bold text-accent underline underline-offset-2">
-                  {afterThis.menu ?? afterThis.name}
-                </a>
-                .
-              </>
-            ) : (
-              'This is the last one.'
-            )}
+          <p className="tip mt-4 flex max-w-[65ch] gap-2.5 px-3 py-2 text-[14px]">
+            <Icon name="info" className="mt-0.5 size-5 shrink-0" />
+            <span>
+              <strong>
+                Beginner path: step {lesson.path} of {startPath.length}.
+              </strong>{' '}
+              {afterThis ? (
+                <>
+                  Next on the path:{' '}
+                  <a href={`#${afterThis.id}`} className="font-bold text-accent underline underline-offset-2">
+                    {afterThis.menu ?? afterThis.name}
+                  </a>
+                  .
+                </>
+              ) : (
+                'This is the last one.'
+              )}
+            </span>
           </p>
         )}
       </header>
 
       <div id="sec-player" className="scroll-mt-16 lg:scroll-mt-4">
         {tabs.length > 1 && (
-          <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Choose what to see">
+          <div className="flex flex-wrap items-end pl-1" role="group" aria-label="Choose what to see">
             {tabs.map((x) => (
               <button
                 key={x.id}
@@ -57,40 +68,43 @@ export default function LessonPage({ lesson, part, step, previous, next, animate
                   setTab(x.id)
                   setDeep(null)
                 }}
-                className={`rounded-full border-2 px-4 py-1.5 text-sm font-bold ${
-                  tab === x.id ? 'border-ink bg-ink text-ground' : 'border-line-strong bg-panel hover:border-ink'
-                }`}
+                className="tab98"
               >
                 {x.label}
               </button>
             ))}
           </div>
         )}
-        {scene ? (
-          <Player key={scene.id} scene={scene} animate={animate} speed={speed} onSpeed={onSpeed} initialStep={deep?.scene === scene.id ? deep.step : 0} />
-        ) : (
-          <FirewallPlayground animate={animate} speed={speed} />
-        )}
+        <div className="tabsheet p-2 sm:p-3">
+          {scene ? (
+            <Player key={scene.id} scene={scene} animate={animate} speed={speed} onSpeed={onSpeed} initialStep={deep?.scene === scene.id ? deep.step : 0} />
+          ) : (
+            <FirewallPlayground animate={animate} speed={speed} />
+          )}
+        </div>
       </div>
 
       {[].concat(lesson.compare ?? []).map((compare, n) => (
         <section key={compare.title} id={`sec-compare-${n}`} className="scroll-mt-16 lg:scroll-mt-4">
-          <h2 className="font-display text-2xl font-bold">{compare.title}</h2>
-          <div className="mt-3 overflow-x-auto rounded-xl border border-line bg-panel">
+          <h2 className="flex items-center gap-2 font-display text-[1.5rem] leading-tight">
+            <Icon name="logs" className="size-6 shrink-0" />
+            {compare.title}
+          </h2>
+          <div className="field mt-3 overflow-x-auto p-0.5">
             <table className="w-full text-left text-[13px] leading-snug sm:text-sm">
               <thead>
-                <tr className="border-b-2 border-line-strong">
+                <tr>
                   {compare.columns.map((c, i) => (
-                    <th key={i} className="px-1.5 py-2 align-bottom font-bold sm:p-3">
+                    <th key={i} className="lv-head px-1.5 py-1.5 align-bottom sm:px-3">
                       {c}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="greenbar">
                 {compare.rows.map(([head, ...cells]) => (
-                  <tr key={head} className="border-b border-line last:border-0">
-                    <th scope="row" className="px-1.5 py-2 align-top font-normal text-muted sm:p-3">
+                  <tr key={head}>
+                    <th scope="row" className="px-1.5 py-2 align-top font-ui font-bold text-muted sm:p-3">
                       {head}
                     </th>
                     {cells.map((c, i) => (
@@ -106,42 +120,54 @@ export default function LessonPage({ lesson, part, step, previous, next, animate
         </section>
       ))}
 
-      <div className="grid items-start gap-6 border-t border-line pt-6 lg:grid-cols-2">
-        <section id="sec-remember" className="scroll-mt-16 lg:scroll-mt-4">
-          <h2 className="font-display text-2xl font-bold">Key points</h2>
-          <ul className="mt-3 space-y-2">
-            {lesson.remember.map((r) => (
-              <li key={r} className="flex gap-2">
-                <Icon name="check" className="mt-1 size-4 shrink-0 text-res" />
-                <span>{r}</span>
-              </li>
-            ))}
-          </ul>
-          <div id="sec-warning" className="mt-4 flex scroll-mt-16 gap-3 rounded-xl border-2 border-bcast p-4 lg:scroll-mt-4">
-            <Icon name="intruder" className="mt-0.5 size-6 shrink-0 text-bcast" />
-            <p className="text-[15px]">
-              <strong>Watch out. </strong>
-              {lesson.warning}
-            </p>
-          </div>
-        </section>
+      <div className="grid items-start gap-x-6 gap-y-7 lg:grid-cols-2">
+        <div className="flex flex-col gap-6">
+          <section id="sec-remember" aria-labelledby="h-remember" className="groupbox scroll-mt-20 lg:scroll-mt-8">
+            <h2 id="h-remember" className="groupbox-title">
+              Key points
+            </h2>
+            <ul className="space-y-2.5">
+              {lesson.remember.map((r) => (
+                <li key={r} className="flex gap-2.5">
+                  <span className="check98 is-on mt-1 [--ink:var(--res)]" aria-hidden="true" />
+                  <span>{r}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <Window
+            id="sec-warning"
+            role="note"
+            aria-label="Watch out"
+            title="Watch out!"
+            icon="intruder"
+            tone="bcast"
+            className="scroll-mt-16 lg:scroll-mt-4"
+            bodyClassName="flex gap-3 p-3"
+          >
+            <Icon name="intruder" className="size-9 shrink-0 text-bcast" />
+            <p className="text-[14px]">{lesson.warning}</p>
+          </Window>
+        </div>
 
-        <section id="sec-facts" className="scroll-mt-16 lg:scroll-mt-4">
-          <h2 className="font-display text-2xl font-bold">Quick facts</h2>
-          <dl className="mt-3 divide-y divide-line border-y border-line">
+        <section id="sec-facts" aria-labelledby="h-facts" className="groupbox scroll-mt-20 lg:scroll-mt-8">
+          <h2 id="h-facts" className="groupbox-title">
+            Quick facts
+          </h2>
+          <dl className="field divide-y divide-dotted divide-line p-1">
             {lesson.facts.map(([k, v]) => (
-              <div key={k} className="grid gap-x-4 py-2 sm:grid-cols-[11rem_1fr]">
-                <dt className="text-sm text-muted">{k}</dt>
-                <dd className="text-[15px] break-words">{v}</dd>
+              <div key={k} className="grid gap-x-4 px-2 py-2 sm:grid-cols-[10rem_1fr]">
+                <dt className="font-ui text-[13px] font-bold text-muted">{k}</dt>
+                <dd className="text-[14px] break-words">{v}</dd>
               </div>
             ))}
           </dl>
         </section>
       </div>
 
-      <nav className="flex flex-wrap justify-between gap-3 border-t border-line pt-6" aria-label="Previous and next topic">
+      <nav className="etched-top flex flex-wrap justify-between gap-3 pt-5" aria-label="Previous and next topic">
         {previous ? (
-          <a href={`#${previous.id}`} className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-4 py-2 font-bold hover:border-accent hover:text-accent">
+          <a href={`#${previous.id}`} className="btn98 px-4">
             <Icon name="prev" className="size-4" />
             {previous.menu ?? previous.name}
           </a>
@@ -149,12 +175,12 @@ export default function LessonPage({ lesson, part, step, previous, next, animate
           <span />
         )}
         {next ? (
-          <a href={`#${next.id}`} className="inline-flex items-center gap-1 rounded-lg bg-accent px-4 py-2 font-bold text-on-kind hover:brightness-110">
+          <a href={`#${next.id}`} className="btn98 btn98-default px-4">
             Next: {next.menu ?? next.name}
             <Icon name="next" className="size-4" />
           </a>
         ) : (
-          <a href="#home" className="rounded-lg bg-accent px-4 py-2 font-bold text-on-kind hover:brightness-110">
+          <a href="#home" className="btn98 btn98-default px-4">
             Back to home
           </a>
         )}

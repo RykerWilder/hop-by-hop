@@ -1,13 +1,15 @@
+import Window from './Window.jsx'
+
+// A table that fills up as the steps go by, drawn as a "details" list view.
 export default function DataTable({ title, columns, rows, empty, highlight = [] }) {
   return (
-    <div className="rounded-xl border border-line bg-panel p-4">
-      <h3 className="mb-2 font-display text-base font-bold">{title}</h3>
-      <div className="overflow-x-auto">
+    <Window title={title} titleAs="h3" icon="logs" bodyClassName="p-1.5">
+      <div className="field overflow-x-auto p-0.5">
         <table className="w-full text-left text-[12px] sm:text-[13px]">
           <thead>
-            <tr className="border-b border-line-strong text-muted">
+            <tr>
               {columns.map((c) => (
-                <th key={c} className="py-1 pr-3 font-normal">
+                <th key={c} className="lv-head px-2 py-1 font-normal">
                   {c}
                 </th>
               ))}
@@ -16,15 +18,15 @@ export default function DataTable({ title, columns, rows, empty, highlight = [] 
           <tbody>
             {rows.length === 0 && (
               <tr>
-                <td colSpan={columns.length} className="py-2 text-muted">
+                <td colSpan={columns.length} className="px-2 py-2 font-ui text-muted">
                   {empty}
                 </td>
               </tr>
             )}
             {rows.map((row, i) => (
-              <tr key={i} className={`border-b border-line last:border-0 ${highlight.includes(i) ? 'bg-accent-soft font-bold' : ''}`}>
+              <tr key={i} className={highlight.includes(i) ? 'bg-select font-bold text-select-ink' : ''}>
                 {row.map((cell, j) => (
-                  <td key={j} className="px-1 py-1.5 font-mono first:pl-1">
+                  <td key={j} className="px-2 py-1.5 font-mono">
                     {cell}
                   </td>
                 ))}
@@ -33,6 +35,6 @@ export default function DataTable({ title, columns, rows, empty, highlight = [] 
           </tbody>
         </table>
       </div>
-    </div>
+    </Window>
   )
 }

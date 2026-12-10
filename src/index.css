@@ -2,66 +2,155 @@
 @source not '../preview.html';
 
 /*
-  Colours: the paper of a network diagram (bluish ground, dot grid)
-  and one colour for each kind of envelope, like cables in a rack.
+  "Hop 98": a late-90s desktop. Grey windows with raised and sunken edges,
+  gradient title bars, a teal desktop with a faint network pattern,
+  and a green phosphor screen where the envelopes travel.
+
+  Two colour schemes: "Classic" (light) and "Midnight" (dark, Y2K purple).
+  The --bevel-* colours draw every raised or sunken edge.
 */
 :root {
   color-scheme: light;
-  --ground: #edf1f7;
-  --panel: #ffffff;
-  --ink: #132238;
-  --muted: #52637c;
-  --line: #d3dce9;
-  --line-strong: #b4c2d6;
-  --accent: #1b57c9;
-  --accent-soft: #dfe9fb;
-  --req: #1b57c9;
-  --res: #0a7355;
-  --bcast: #a84c06;
-  --data: #6b3bc2;
-  --block: #bb2134;
+  --desktop: #1f7a7a;
+  --face: #d6d2ca;
+  --face-hover: #e3dfd8;
+  --bevel-hi: #ffffff;
+  --bevel-lite: #ebe8e2;
+  --bevel-shade: #86827a;
+  --bevel-dark: #2b2925;
+  --field: #ffffff;
+  --field-alt: #eaf4e6;
+  --ink: #111111;
+  --muted: #4b4740;
+  --line: #c4bfb5;
+  --line-strong: #86827a;
+  --accent: #0000c8;
+  --accent-soft: #d9e1f5;
+  --select: #0a246a;
+  --select-ink: #ffffff;
+  --title-a: #0a246a;
+  --title-b: #2f69b0;
+  --title-ink: #ffffff;
+  --title-off-a: #5c5953;
+  --title-off-b: #75716a;
+  --title-off-ink: #ffffff;
+  --tip: #ffffe1;
+  --tip-ink: #111111;
+  --tip-line: #111111;
+  --wordart-edge: #0a246a;
+  --focus: #000000;
+  --default-ring: #000000;
+  --tone-mix: #000000;
+  --ground: var(--face);
+  --panel: var(--field);
+  --req: #0033cc;
+  --res: #00773a;
+  --bcast: #b04a00;
+  --data: #6a1fb0;
+  --block: #c8001e;
   --on-kind: #ffffff;
+  --arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M4 2l3 4H1z' fill='black'/%3E%3C/svg%3E");
+  --arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M4 6L1 2h6z' fill='black'/%3E%3C/svg%3E");
+  --arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2 4l4-3v6z' fill='black'/%3E%3C/svg%3E");
+  --arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M6 4L2 7V1z' fill='black'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --ground: #0d1626;
-    --panel: #15223a;
-    --ink: #e8eef8;
-    --muted: #9fb0ca;
-    --line: #263754;
-    --line-strong: #3b5178;
-    --accent: #82aeff;
-    --accent-soft: #1e335a;
-    --req: #82aeff;
-    --res: #52d3ac;
-    --bcast: #f6ae55;
-    --data: #c0a0ff;
-    --block: #ff8d99;
-    --on-kind: #0b1424;
+    --desktop: #150b2e;
+    --face: #2e2948;
+    --face-hover: #3a3459;
+    --bevel-hi: #7a72a8;
+    --bevel-lite: #45406a;
+    --bevel-shade: #19162b;
+    --bevel-dark: #07060d;
+    --field: #17142a;
+    --field-alt: #211c3a;
+    --ink: #f1edff;
+    --muted: #b9b0dc;
+    --line: #403a63;
+    --line-strong: #6e66a0;
+    --accent: #6fe0ff;
+    --accent-soft: #3b2d5e;
+    --select: #b8237a;
+    --select-ink: #ffffff;
+    --title-a: #4b0f8f;
+    --title-b: #c0267f;
+    --title-ink: #ffffff;
+    --title-off-a: #3a3555;
+    --title-off-b: #4d4770;
+    --title-off-ink: #d4cdf0;
+    --tip: #2a2340;
+    --tip-ink: #fff3b0;
+    --tip-line: #ffd84d;
+    --wordart-edge: #3b0a5e;
+    --focus: #ffffff;
+    --default-ring: #ff5fb4;
+    --tone-mix: #ffffff;
+    --req: #8ab8ff;
+    --res: #57e3a3;
+    --bcast: #ffb454;
+    --data: #cfa8ff;
+    --block: #ff7d8e;
+    --on-kind: #0d0a1a;
+    --arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M4 2l3 4H1z' fill='white'/%3E%3C/svg%3E");
+    --arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M4 6L1 2h6z' fill='white'/%3E%3C/svg%3E");
+    --arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2 4l4-3v6z' fill='white'/%3E%3C/svg%3E");
+    --arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M6 4L2 7V1z' fill='white'/%3E%3C/svg%3E");
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --ground: #0d1626;
-  --panel: #15223a;
-  --ink: #e8eef8;
-  --muted: #9fb0ca;
-  --line: #263754;
-  --line-strong: #3b5178;
-  --accent: #82aeff;
-  --accent-soft: #1e335a;
-  --req: #82aeff;
-  --res: #52d3ac;
-  --bcast: #f6ae55;
-  --data: #c0a0ff;
-  --block: #ff8d99;
-  --on-kind: #0b1424;
+  --desktop: #150b2e;
+  --face: #2e2948;
+  --face-hover: #3a3459;
+  --bevel-hi: #7a72a8;
+  --bevel-lite: #45406a;
+  --bevel-shade: #19162b;
+  --bevel-dark: #07060d;
+  --field: #17142a;
+  --field-alt: #211c3a;
+  --ink: #f1edff;
+  --muted: #b9b0dc;
+  --line: #403a63;
+  --line-strong: #6e66a0;
+  --accent: #6fe0ff;
+  --accent-soft: #3b2d5e;
+  --select: #b8237a;
+  --select-ink: #ffffff;
+  --title-a: #4b0f8f;
+  --title-b: #c0267f;
+  --title-ink: #ffffff;
+  --title-off-a: #3a3555;
+  --title-off-b: #4d4770;
+  --title-off-ink: #d4cdf0;
+  --tip: #2a2340;
+  --tip-ink: #fff3b0;
+  --tip-line: #ffd84d;
+  --wordart-edge: #3b0a5e;
+  --focus: #ffffff;
+  --default-ring: #ff5fb4;
+  --tone-mix: #ffffff;
+  --req: #8ab8ff;
+  --res: #57e3a3;
+  --bcast: #ffb454;
+  --data: #cfa8ff;
+  --block: #ff7d8e;
+  --on-kind: #0d0a1a;
+  --arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M4 2l3 4H1z' fill='white'/%3E%3C/svg%3E");
+  --arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M4 6L1 2h6z' fill='white'/%3E%3C/svg%3E");
+  --arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2 4l4-3v6z' fill='white'/%3E%3C/svg%3E");
+  --arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M6 4L2 7V1z' fill='white'/%3E%3C/svg%3E");
 }
 
 @theme inline {
+  --color-desktop: var(--desktop);
+  --color-face: var(--face);
+  --color-field: var(--field);
+  --color-hi: var(--bevel-hi);
+  --color-shade: var(--bevel-shade);
   --color-ground: var(--ground);
   --color-panel: var(--panel);
   --color-ink: var(--ink);
@@ -70,6 +159,10 @@
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-select: var(--select);
+  --color-select-ink: var(--select-ink);
+  --color-tip: var(--tip);
+  --color-tip-ink: var(--tip-ink);
   --color-req: var(--req);
   --color-res: var(--res);
   --color-bcast: var(--bcast);
@@ -77,17 +170,33 @@
   --color-block: var(--block);
   --color-on-kind: var(--on-kind);
 
-  --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque', 'Atkinson Hyperlegible', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Verdana and Tahoma: the screen fonts of the late-90s web. Pixel and terminal fonts for flavour. */
+  --font-sans: Verdana, Tahoma, 'DejaVu Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-ui: Tahoma, Verdana, 'DejaVu Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Tiny5', Tahoma, Verdana, sans-serif;
+  --font-mono: 'Courier Prime', 'Courier New', Courier, ui-monospace, monospace;
+  --font-term: 'VT323', 'Courier Prime', 'Courier New', monospace;
 }
 
 @layer base {
   body {
-    background: var(--ground);
+    background-color: var(--desktop);
+    /* A faint network map as wallpaper: devices and the cables between them. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='white' stroke-opacity='.09'%3E%3Cpath d='M24 32L92 20L156 56M92 20L80 98L146 128M24 32L36 122L80 98M36 122L98 164M156 56L146 128'/%3E%3C/g%3E%3Cg fill='white' fill-opacity='.14'%3E%3Crect x='20' y='28' width='8' height='8'/%3E%3Crect x='88' y='16' width='8' height='8'/%3E%3Crect x='152' y='52' width='8' height='8'/%3E%3Crect x='76' y='94' width='8' height='8'/%3E%3Crect x='142' y='124' width='8' height='8'/%3E%3Crect x='32' y='118' width='8' height='8'/%3E%3Crect x='94' y='160' width='8' height='8'/%3E%3C/g%3E%3C/svg%3E");
     color: var(--ink);
     font-family: var(--font-sans);
-    line-height: 1.55;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: var(--select);
+    color: var(--select-ink);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 
   button:not(:disabled),
@@ -96,23 +205,522 @@
     cursor: pointer;
   }
 
+  option {
+    background: var(--field);
+    color: var(--ink);
+  }
+
+  /* The dotted focus rectangle, a little thicker than it used to be. */
   :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 2px dotted var(--focus);
     outline-offset: 2px;
   }
 }
 
-.stage-grid {
-  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
-  background-size: 18px 18px;
-}
+@layer components {
+  /* Raised and sunken edges */
+  .bevel-out {
+    box-shadow:
+      inset -1px -1px var(--bevel-dark),
+      inset 1px 1px var(--bevel-hi),
+      inset -2px -2px var(--bevel-shade),
+      inset 2px 2px var(--bevel-lite);
+  }
+  .bevel-in {
+    box-shadow:
+      inset 1px 1px var(--bevel-shade),
+      inset -1px -1px var(--bevel-hi),
+      inset 2px 2px var(--bevel-dark),
+      inset -2px -2px var(--bevel-lite);
+  }
+  .bevel-thin {
+    box-shadow:
+      inset 1px 1px var(--bevel-shade),
+      inset -1px -1px var(--bevel-hi);
+  }
 
-.envelope-flap {
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  /* Windows */
+  .window {
+    background: var(--face);
+    padding: 3px;
+    box-shadow:
+      inset -1px -1px var(--bevel-dark),
+      inset 1px 1px var(--bevel-lite),
+      inset -2px -2px var(--bevel-shade),
+      inset 2px 2px var(--bevel-hi),
+      3px 3px 0 rgb(0 0 0 / 0.22);
+  }
+  .titlebar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 1.5rem;
+    padding: 2px 3px 2px 5px;
+    background: linear-gradient(90deg, var(--title-a), var(--title-b));
+    color: var(--title-ink);
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+  .titlebar :focus-visible {
+    outline-color: #ffffff;
+    outline-offset: 1px;
+  }
+  /* A title bar painted in the colour of an envelope kind */
+  .tone {
+    --title-a: color-mix(in srgb, var(--k) 68%, var(--tone-mix));
+    --title-b: var(--k);
+    --title-ink: var(--on-kind);
+  }
+  .titlebar.inactive {
+    --title-a: var(--title-off-a);
+    --title-b: var(--title-off-b);
+    --title-ink: var(--title-off-ink);
+  }
+  .ctl {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 16px;
+    flex-shrink: 0;
+    background: var(--face);
+    color: var(--ink);
+    box-shadow:
+      inset -1px -1px var(--bevel-dark),
+      inset 1px 1px var(--bevel-hi),
+      inset -2px -2px var(--bevel-shade),
+      inset 2px 2px var(--bevel-lite);
+  }
+  a.ctl:active {
+    box-shadow:
+      inset 1px 1px var(--bevel-dark),
+      inset -1px -1px var(--bevel-hi),
+      inset 2px 2px var(--bevel-shade),
+      inset -2px -2px var(--bevel-lite);
+  }
+  .statusbar {
+    display: flex;
+    gap: 3px;
+    margin-top: 3px;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--ink);
+  }
+  .statusbar > * {
+    padding: 2px 6px;
+    box-shadow:
+      inset 1px 1px var(--bevel-shade),
+      inset -1px -1px var(--bevel-hi);
+  }
+
+  /* Buttons */
+  .btn98 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0 0.85rem;
+    border: 0;
+    border-radius: 0;
+    background: var(--face);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    line-height: 1.2;
+    text-align: center;
+    user-select: none;
+    box-shadow:
+      inset -1px -1px var(--bevel-dark),
+      inset 1px 1px var(--bevel-hi),
+      inset -2px -2px var(--bevel-shade),
+      inset 2px 2px var(--bevel-lite);
+  }
+  .btn98:hover:not(:disabled) {
+    background: var(--face-hover);
+  }
+  .btn98:active:not(:disabled),
+  .btn98[aria-pressed='true'],
+  .btn98.is-down {
+    padding-top: 2px;
+    padding-left: calc(0.85rem + 1px);
+    box-shadow:
+      inset -1px -1px var(--bevel-hi),
+      inset 1px 1px var(--bevel-dark),
+      inset -2px -2px var(--bevel-lite),
+      inset 2px 2px var(--bevel-shade);
+  }
+  .btn98[aria-pressed='true'],
+  .btn98.is-down {
+    background-color: var(--bevel-lite);
+    background-image: conic-gradient(var(--bevel-hi) 25%, transparent 0 50%, var(--bevel-hi) 0 75%, transparent 0);
+    background-size: 2px 2px;
+    font-weight: 700;
+  }
+  .btn98:disabled {
+    cursor: default;
+    color: var(--bevel-shade);
+    text-shadow: 1px 1px 0 var(--bevel-hi);
+  }
+  /* The default button of a dialog has an extra dark ring. */
+  .btn98-default {
+    font-weight: 700;
+    box-shadow:
+      0 0 0 1px var(--default-ring),
+      inset -1px -1px var(--bevel-dark),
+      inset 1px 1px var(--bevel-hi),
+      inset -2px -2px var(--bevel-shade),
+      inset 2px 2px var(--bevel-lite);
+  }
+
+  /* Text boxes, lists, anything you type in or pick from */
+  .field {
+    background: var(--field);
+    color: var(--ink);
+    border: 0;
+    border-radius: 0;
+    box-shadow:
+      inset 1px 1px var(--bevel-shade),
+      inset -1px -1px var(--bevel-hi),
+      inset 2px 2px var(--bevel-dark),
+      inset -2px -2px var(--bevel-lite);
+  }
+  .field::placeholder {
+    color: var(--muted);
+  }
+
+  .check98 {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+    background: var(--field);
+    box-shadow:
+      inset 1px 1px var(--bevel-shade),
+      inset -1px -1px var(--bevel-hi),
+      inset 2px 2px var(--bevel-dark),
+      inset -2px -2px var(--bevel-lite);
+  }
+  .check98::before {
+    content: '';
+    width: 9px;
+    height: 8px;
+    background: var(--ink);
+    clip-path: polygon(0 45%, 18% 28%, 38% 50%, 82% 0, 100% 18%, 38% 92%);
+    transform: scale(0);
+  }
+  .check98:checked::before,
+  .check98.is-on::before {
+    transform: scale(1);
+  }
+
+  .select98 {
+    position: relative;
+    display: inline-flex;
+  }
+  .select98 > select {
+    appearance: none;
+    width: 100%;
+    height: 100%;
+    padding: 0 26px 0 8px;
+    border: 0;
+    border-radius: 0;
+    background: var(--field);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    box-shadow:
+      inset 1px 1px var(--bevel-shade),
+      inset -1px -1px var(--bevel-hi),
+      inset 2px 2px var(--bevel-dark),
+      inset -2px -2px var(--bevel-lite);
+  }
+  .select98::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 2px;
+    right: 2px;
+    bottom: 2px;
+    width: 18px;
+    pointer-events: none;
+    background: var(--face);
+    box-shadow:
+      inset -1px -1px var(--bevel-dark),
+      inset 1px 1px var(--bevel-hi),
+      inset -2px -2px var(--bevel-shade),
+      inset 2px 2px var(--bevel-lite);
+  }
+  .select98::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    right: 7px;
+    margin-top: -2px;
+    pointer-events: none;
+    border-top: 4px solid var(--ink);
+    border-right: 4px solid transparent;
+    border-left: 4px solid transparent;
+  }
+
+  /* Group box: a thin etched frame with its name sitting on the line */
+  .groupbox {
+    margin-top: 0.8rem;
+    padding: 0 1rem 1rem;
+    border: 1px solid var(--bevel-shade);
+    box-shadow:
+      1px 1px 0 var(--bevel-hi),
+      inset 1px 1px 0 var(--bevel-hi);
+  }
+  /* Sits on the top line like a legend, and still wraps on narrow screens */
+  .groupbox-title {
+    display: table;
+    margin: -0.75rem 0 0.5rem -0.45rem;
+    padding: 0 0.4rem;
+    background: var(--face);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.35rem;
+    line-height: 1.5rem;
+  }
+  .etched-top {
+    border-top: 1px solid var(--bevel-shade);
+    box-shadow: inset 0 1px 0 var(--bevel-hi);
+  }
+
+  /* Tooltip yellow */
+  .tip {
+    background: var(--tip);
+    color: var(--tip-ink);
+    border: 1px solid var(--tip-line);
+    box-shadow: 2px 2px 0 rgb(0 0 0 / 0.2);
+  }
+
+  /* Column headers of a list view */
+  .lv-head {
+    background: var(--face);
+    font-family: var(--font-ui);
+    font-weight: 700;
+    box-shadow:
+      inset -1px -1px var(--bevel-dark),
+      inset 1px 1px var(--bevel-hi),
+      inset -2px -2px var(--bevel-shade);
+  }
+  /* Rows on "green bar" printer paper */
+  .greenbar > tr:nth-child(even) {
+    background: var(--field-alt);
+  }
+
+  /* Tabs of a property sheet */
+  .tab98 {
+    position: relative;
+    margin-right: -2px;
+    padding: 0.35rem 0.85rem 0.3rem;
+    background: var(--face);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    border-radius: 4px 4px 0 0;
+    box-shadow:
+      inset 1px 1px var(--bevel-hi),
+      inset 2px 2px var(--bevel-lite),
+      inset -1px 0 var(--bevel-dark),
+      inset -2px 0 var(--bevel-shade);
+  }
+  .tab98:hover {
+    background: var(--face-hover);
+  }
+  .tab98[aria-pressed='true'] {
+    z-index: 2;
+    margin-top: -3px;
+    padding-bottom: 0.55rem;
+    margin-bottom: -2px;
+    font-weight: 700;
+    background: var(--face);
+  }
+  .tabsheet {
+    position: relative;
+    z-index: 1;
+    background: var(--face);
+    box-shadow:
+      inset -1px -1px var(--bevel-dark),
+      inset 1px 1px var(--bevel-hi),
+      inset -2px -2px var(--bevel-shade),
+      inset 2px 2px var(--bevel-lite);
+  }
+
+  /* Progress bar made of blocks */
+  .chunk {
+    display: block;
+    height: 100%;
+    background: var(--select);
+  }
+
+  /* Taskbar */
+  .taskbar {
+    background: var(--face);
+    box-shadow:
+      inset 0 1px var(--bevel-lite),
+      inset 0 2px var(--bevel-hi);
+  }
+
+  /* LCD and LED displays */
+  .lcd {
+    background: #0a0a08;
+    color: #ffb000;
+    font-family: var(--font-term);
+    text-shadow: 0 0 6px rgb(255 176 0 / 0.55);
+    box-shadow:
+      inset 1px 1px var(--bevel-shade),
+      inset -1px -1px var(--bevel-hi),
+      inset 2px 2px #000,
+      inset -2px -2px var(--bevel-lite);
+  }
+  .digit {
+    display: inline-grid;
+    place-items: center;
+    width: 1.15em;
+    background: linear-gradient(#1b1b1b 0 50%, #000 50%);
+    color: #f4f4f4;
+    border-right: 1px solid #444;
+  }
+
+  /* The splash banner on the home page: a night sky with pixel stars */
+  .banner {
+    background-color: #120a35;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12px 18px, #fff 99%, transparent),
+      radial-gradient(1px 1px at 61px 43px, #c9d7ff 99%, transparent),
+      radial-gradient(1.5px 1.5px at 97px 11px, #ffe9a8 99%, transparent),
+      radial-gradient(1px 1px at 37px 71px, #fff 99%, transparent),
+      linear-gradient(180deg, #0b0a3a 0%, #3a0f6e 58%, #a3236d 100%);
+    background-size:
+      113px 89px,
+      113px 89px,
+      113px 89px,
+      113px 89px,
+      100% 100%;
+  }
+
+  /* Word art: gradient letters with a stepped 3D edge */
+  .wordart {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: transparent;
+    background: linear-gradient(180deg, #fff9c4 0%, #ffd60a 38%, #ff8f00 56%, #ff3d8b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(1px 1px 0 var(--wordart-edge)) drop-shadow(1px 1px 0 var(--wordart-edge)) drop-shadow(1px 1px 0 var(--wordart-edge))
+      drop-shadow(1px 1px 0 var(--wordart-edge)) drop-shadow(3px 3px 0 rgb(0 0 0 / 0.35));
+    transform: skewX(-7deg);
+    transform-origin: left bottom;
+  }
+
+  /* 88x31 buttons, the badges of every 90s home page */
+  .badge88 {
+    display: flex;
+    width: 88px;
+    height: 31px;
+    overflow: hidden;
+    font-family: var(--font-term);
+    font-size: 15px;
+    line-height: 1;
+    text-transform: uppercase;
+    border: 1px solid #000;
+  }
+  .badge88 > span {
+    display: grid;
+    place-items: center;
+    padding: 0 3px;
+    text-align: center;
+  }
+
+  /* Scrolling ticker */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  .blink {
+    animation: blink 1.06s steps(1) infinite;
+  }
+
+  /*
+    The screen where envelopes travel: a green phosphor monitor in both schemes.
+    It sets its own colours, so everything drawn inside follows.
+  */
+  .crt-frame {
+    padding: 4px;
+    background: #1c1b19;
+    box-shadow:
+      inset 1px 1px var(--bevel-shade),
+      inset -1px -1px var(--bevel-hi),
+      inset 2px 2px var(--bevel-dark),
+      inset -2px -2px var(--bevel-lite);
+  }
+  .crt {
+    --panel: #0b2a1b;
+    --ink: #d8ffe6;
+    --muted: #86dcaa;
+    --line: #1d4d34;
+    --line-strong: #3d8d63;
+    --req: #79b8ff;
+    --res: #3dff98;
+    --bcast: #ffb347;
+    --data: #d3a9ff;
+    --block: #ff5f6f;
+    --on-kind: #031008;
+    color: var(--ink);
+    border-radius: 10px;
+    background-color: #03140b;
+    background-image:
+      radial-gradient(ellipse at center, rgb(40 160 90 / 0.18), transparent 70%),
+      linear-gradient(rgb(70 255 160 / 0.075) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(70 255 160 / 0.075) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      22px 22px,
+      22px 22px;
+    background-position:
+      0 0,
+      -1px -1px,
+      -1px -1px;
+    box-shadow:
+      inset 0 0 40px rgb(0 0 0 / 0.75),
+      inset 0 0 6px rgb(0 0 0 / 0.9);
+  }
+  .crt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+      repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, transparent 62%, rgb(0 0 0 / 0.45));
+  }
+  .crt .glow {
+    text-shadow: 0 0 5px rgb(90 255 160 / 0.45);
+  }
+  .pixel-shadow {
+    box-shadow: 2px 2px 0 rgb(0 0 0 / 0.7);
+  }
 }
 
 .pop {
-  animation: pop 0.25s ease-out;
+  animation: pop 0.25s steps(3, end);
 }
 
 @keyframes pop {
@@ -121,8 +729,90 @@
   }
 }
 
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .pop {
+  .pop,
+  .marquee-track,
+  .blink {
     animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .wordart {
+    color: CanvasText;
+    background: none;
+    filter: none;
+  }
+}
+
+/* Chunky late-90s scroll bars, where the browser lets us draw them */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+  }
+  ::-webkit-scrollbar-track {
+    background-color: var(--bevel-lite);
+    background-image: conic-gradient(var(--bevel-hi) 25%, transparent 0 50%, var(--bevel-hi) 0 75%, transparent 0);
+    background-size: 2px 2px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--face);
+    box-shadow:
+      inset -1px -1px var(--bevel-dark),
+      inset 1px 1px var(--bevel-hi),
+      inset -2px -2px var(--bevel-shade),
+      inset 2px 2px var(--bevel-lite);
+  }
+  ::-webkit-scrollbar-corner {
+    background: var(--face);
+  }
+  ::-webkit-scrollbar-button:single-button {
+    display: block;
+    width: 16px;
+    height: 16px;
+    background-color: var(--face);
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow:
+      inset -1px -1px var(--bevel-dark),
+      inset 1px 1px var(--bevel-hi),
+      inset -2px -2px var(--bevel-shade),
+      inset 2px 2px var(--bevel-lite);
+  }
+  ::-webkit-scrollbar-button:single-button:active {
+    box-shadow:
+      inset 1px 1px var(--bevel-shade),
+      inset -1px -1px var(--bevel-shade);
+  }
+  ::-webkit-scrollbar-button:single-button:vertical:decrement {
+    background-image: var(--arrow-up);
+  }
+  ::-webkit-scrollbar-button:single-button:vertical:increment {
+    background-image: var(--arrow-down);
+  }
+  ::-webkit-scrollbar-button:single-button:horizontal:decrement {
+    background-image: var(--arrow-left);
+  }
+  ::-webkit-scrollbar-button:single-button:horizontal:increment {
+    background-image: var(--arrow-right);
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--bevel-shade) var(--bevel-lite);
   }
 }

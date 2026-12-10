@@ -237,6 +237,19 @@ const shapes = {
     </>
   ),
   bolt: <path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" />,
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" />
+    </>
+  ),
+  moon: <path d="M19.5 14.5A8 8 0 019.5 4.5a8 8 0 1010 10z" />,
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5.5M12 7.6h.01" strokeWidth="2.2" />
+    </>
+  ),
   home: <path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5" />,
   play: <path d="M8 5l11 7-11 7z" fill="currentColor" />,
   pause: <path d="M8 5v14M16 5v14" strokeWidth="3" />,
@@ -262,6 +275,17 @@ export default function Icon({ name, className = 'size-6' }) {
       aria-hidden="true"
     >
       {shapes[name]}
+    </svg>
+  )
+}
+
+// The app's own logo: three hops up a staircase, drawn on a 16-pixel grid.
+export function Logo({ className = 'size-5' }) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} shapeRendering="crispEdges" aria-hidden="true">
+      <rect x="0.5" y="10.5" width="5" height="5" fill="#2a5cff" stroke="#000" />
+      <rect x="5.5" y="5.5" width="5" height="5" fill="#16c060" stroke="#000" />
+      <rect x="10.5" y="0.5" width="5" height="5" fill="#ff9a1a" stroke="#000" />
     </svg>
   )
 }

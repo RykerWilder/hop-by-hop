@@ -55,14 +55,15 @@ export default function Stage({ nodes, links, zones = [], packets = [], marks = 
   }
 
   return (
-    <div className={`stage-grid relative w-full overflow-hidden rounded-xl border border-line bg-panel ${className}`} role="img" aria-label={label}>
+    <div className="crt-frame">
+    <div className={`crt relative isolate w-full overflow-hidden ${className}`} role="img" aria-label={label}>
       {zones.map((z) => (
         <div
           key={z.label}
-          className="absolute rounded-lg border border-dashed border-line-strong"
+          className="absolute border border-dashed border-line-strong"
           style={{ left: `${z.x}%`, top: `${z.y}%`, width: `${z.w}%`, height: `${z.h}%` }}
         >
-          <span className={`absolute left-1.5 text-[10px] leading-tight text-muted sm:left-2 sm:text-xs ${z.labelBottom ? 'bottom-0.5 sm:bottom-1' : 'top-0.5 sm:top-1'}`}>{z.label}</span>
+          <span className={`glow absolute left-1.5 font-term text-[13px] leading-none text-muted sm:left-2 sm:text-[16px] ${z.labelBottom ? 'bottom-1' : 'top-1'}`}>{z.label}</span>
         </div>
       ))}
 
@@ -91,19 +92,19 @@ export default function Stage({ nodes, links, zones = [], packets = [], marks = 
         return (
           <div key={n.id} className="absolute" style={{ left: `${n.x}%`, top: `${n.y}%` }}>
             <div
-              className={`absolute -left-[22px] -top-[22px] grid size-11 place-items-center rounded-lg border-2 bg-panel sm:-left-[26px] sm:-top-[26px] sm:size-13 ${
+              className={`absolute -left-[22px] -top-[22px] grid size-11 place-items-center border-2 bg-panel shadow-[inset_0_0_8px_rgb(0_0_0/0.6),0_0_10px_rgb(60_255_150/0.12)] sm:-left-[26px] sm:-top-[26px] sm:size-13 ${
                 showMark ? tones[mark[1]] : n.icon === 'intruder' ? 'border-block text-block' : 'border-line-strong text-ink'
               }`}
             >
               <Icon name={n.icon} className="size-6 sm:size-7" />
             </div>
-            <div className="absolute left-0 top-[23px] w-[92px] -translate-x-1/2 text-center leading-tight sm:top-[28px] sm:w-32">
-              <div className="mx-auto w-fit rounded bg-panel/90 px-1 text-[11px] font-bold sm:text-[13px]">{n.label}</div>
-              {sub && <div className="mx-auto w-fit rounded bg-panel/90 px-1 font-mono text-[9.5px] text-muted sm:text-[11px]">{sub}</div>}
+            <div className="glow absolute left-0 top-[24px] w-[92px] -translate-x-1/2 text-center font-term leading-[0.95] sm:top-[29px] sm:w-32">
+              <div className="mx-auto w-fit bg-panel/85 px-1 text-[15px] sm:text-[18px]">{n.label}</div>
+              {sub && <div className="mx-auto w-fit bg-panel/85 px-1 text-[13px] text-muted sm:text-[15px]">{sub}</div>}
             </div>
             {showMark && (
               <div
-                className={`pop absolute left-0 z-20 whitespace-nowrap rounded-full border bg-panel px-2 py-0.5 text-[10.5px] font-bold sm:text-xs ${tones[mark[1]]} ${
+                className={`pop pixel-shadow absolute left-0 z-20 whitespace-nowrap border-2 bg-panel px-1.5 font-term text-[15px] leading-[1.15] sm:text-[17px] ${tones[mark[1]]} ${
                   busy.has(n.id) ? '-top-[70px]' : '-top-[48px] sm:-top-[52px]'
                 } ${n.x > 80 ? '-translate-x-[72%]' : n.x < 20 ? '-translate-x-[28%]' : '-translate-x-1/2'}`}
               >
@@ -117,7 +118,7 @@ export default function Stage({ nodes, links, zones = [], packets = [], marks = 
       {placed.map((p) => (
         <div
           key={p.id}
-          className={`absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10.5px] font-bold text-on-kind shadow-md sm:text-xs ${
+          className={`pixel-shadow absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-1 whitespace-nowrap border border-black px-1.5 py-px font-term text-[15px] leading-[1.1] text-on-kind sm:text-[17px] ${
             p.blocked ? kinds.block.bg : kinds[p.kind].bg
           }`}
           style={{ left: `${p.x}%`, top: `calc(${p.y}% - ${p.lift}px)` }}
@@ -126,6 +127,7 @@ export default function Stage({ nodes, links, zones = [], packets = [], marks = 
           {p.label}
         </div>
       ))}
+    </div>
     </div>
   )
 }

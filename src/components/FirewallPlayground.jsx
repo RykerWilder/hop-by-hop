@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Stage from './Stage.jsx'
 import Icon from './Icon.jsx'
+import Window from './Window.jsx'
 import { useTimeline } from '../hooks/useTimeline.js'
 
 const sources = {
@@ -81,10 +82,10 @@ export default function FirewallPlayground({ animate, speed }) {
   }
 
   const rowStyle = (id) => {
-    if (!run || reading < 0) return 'border-line'
-    if (decided && run.result.ruleId === id) return run.result.allowed ? 'border-res bg-res/10' : 'border-block bg-block/10'
-    if (run.result.checked[reading] === id) return 'border-accent bg-accent-soft'
-    return 'border-line'
+    if (!run || reading < 0) return 'border-transparent'
+    if (decided && run.result.ruleId === id) return run.result.allowed ? 'border-res bg-res/15' : 'border-block bg-block/15'
+    if (run.result.checked[reading] === id) return 'border-select bg-select text-select-ink'
+    return 'border-transparent'
   }
 
   return (
@@ -105,46 +106,43 @@ export default function FirewallPlayground({ animate, speed }) {
         className="h-[340px]"
       />
 
-      <p className="min-h-12 font-bold" aria-live="polite">
+      <p className="field flex min-h-12 items-center gap-2.5 px-3 py-2 font-bold" aria-live="polite">
         {!run && <span className="font-normal text-muted">Nothing sent yet.</span>}
         {run && !decided && <span className="font-normal text-muted">The firewall is reading its rules…</span>}
         {decided && (
-          <span className={run.result.allowed ? 'text-res' : 'text-block'}>
-            {run.result.allowed ? 'Allowed' : 'Blocked'}: {run.result.reason}.
-          </span>
+          <>
+            <Icon name={run.result.allowed ? 'check' : 'cross'} className={`size-5 shrink-0 ${run.result.allowed ? 'text-res' : 'text-block'}`} />
+            <span className={run.result.allowed ? 'text-res' : 'text-block'}>
+              {run.result.allowed ? 'Allowed' : 'Blocked'}: {run.result.reason}.
+            </span>
+          </>
         )}
       </p>
 
       <div className="grid items-start gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-line bg-panel p-4">
-          <h3 className="mb-2 font-display text-base font-bold">Send an envelope</h3>
+        <Window title="Send an envelope" titleAs="h3" icon="mail" bodyClassName="p-3">
           <div className="flex flex-col gap-2">
             {traffic.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => send(p)}
-                className="rounded-lg border border-line-strong px-3 py-2 text-left text-sm hover:border-accent hover:text-accent"
-              >
+              <button key={p.id} type="button" onClick={() => send(p)} className="btn98 justify-start px-3 py-1.5 text-left">
+                <Icon name={nodes.find((n) => n.id === p.node).icon} className="size-4 shrink-0" />
                 {p.label}
               </button>
             ))}
           </div>
-        </div>
+        </Window>
 
-        <div className="rounded-xl border border-line bg-panel p-4">
-          <h3 className="mb-2 font-display text-base font-bold">Your rules</h3>
-          <ol className="space-y-2">
+        <Window title="Your rules" titleAs="h3" icon="firewall" bodyClassName="p-3">
+          <ol className="field space-y-0.5 p-1">
             {rules.map((r, i) => (
-              <li key={r.id} className={`flex items-center gap-2 rounded-lg border-2 p-2 text-sm ${rowStyle(r.id)}`}>
+              <li key={r.id} className={`flex items-center gap-2 border-2 p-1.5 font-ui text-sm ${rowStyle(r.id)}`}>
                 <input
                   id={`rule-${r.id}`}
                   type="checkbox"
                   checked={r.on}
                   onChange={() => edit(rules.map((x) => (x.id === r.id ? { ...x, on: !x.on } : x)))}
-                  className="size-5 shrink-0 accent-accent"
+                  className="check98"
                 />
-                <label htmlFor={`rule-${r.id}`} className={`flex-1 ${r.on ? '' : 'text-muted line-through'}`}>
+                <label htmlFor={`rule-${r.id}`} className={`flex-1 ${r.on ? '' : 'line-through opacity-70'}`}>
                   {i + 1}. <strong>{r.action === 'allow' ? 'Allow' : 'Block'}</strong> {sources[r.from]}, {portName(r.port)}
                 </label>
                 <button
@@ -152,7 +150,7 @@ export default function FirewallPlayground({ animate, speed }) {
                   onClick={() => move(i, -1)}
                   disabled={i === 0}
                   aria-label="Move up"
-                  className="grid size-8 place-items-center rounded border border-line-strong disabled:opacity-30"
+                  className="btn98 size-8 min-h-0 p-0 text-ink"
                 >
                   <Icon name="up" className="size-4" />
                 </button>
@@ -161,29 +159,31 @@ export default function FirewallPlayground({ animate, speed }) {
                   onClick={() => move(i, 1)}
                   disabled={i === rules.length - 1}
                   aria-label="Move down"
-                  className="grid size-8 place-items-center rounded border border-line-strong disabled:opacity-30"
+                  className="btn98 size-8 min-h-0 p-0 text-ink"
                 >
                   <Icon name="down" className="size-4" />
                 </button>
               </li>
             ))}
           </ol>
-          <label htmlFor="policy" className={`mt-2 flex flex-wrap items-center gap-2 rounded-lg border-2 p-2 text-sm ${rowStyle('default')}`}>
+          <label htmlFor="policy" className={`mt-2 flex flex-wrap items-center gap-2 border-2 p-1.5 font-ui text-sm ${rowStyle('default')}`}>
             For everything else
-            <select
-              id="policy"
-              value={policy}
-              onChange={(e) => {
-                setPolicy(e.target.value)
-                setRun(null)
-              }}
-              className="h-9 rounded-lg border border-line-strong bg-panel px-2 font-bold"
-            >
-              <option value="deny">Block</option>
-              <option value="allow">Allow</option>
-            </select>
+            <span className="select98 h-9 w-28 text-ink">
+              <select
+                id="policy"
+                value={policy}
+                onChange={(e) => {
+                  setPolicy(e.target.value)
+                  setRun(null)
+                }}
+                className="font-bold"
+              >
+                <option value="deny">Block</option>
+                <option value="allow">Allow</option>
+              </select>
+            </span>
           </label>
-        </div>
+        </Window>
       </div>
     </div>
   )
